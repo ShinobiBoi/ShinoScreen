@@ -1,5 +1,3 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -7,8 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
 
-
-    //dagger hilt
+    // dagger hilt
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.google.gms.google.services)
 }
@@ -25,18 +22,6 @@ android {
         versionName = "1.0.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-
-        android.buildFeatures.buildConfig=true
-        val localProperties = Properties()
-        val localPropertiesFile = rootProject.file("local.properties")
-        if (localPropertiesFile.exists()) {
-            localProperties.load(localPropertiesFile.inputStream())
-        }
-
-        val apiKey = localProperties.getProperty("API_KEY") ?: throw GradleException("API key not found in local.properties")
-
-        buildConfigField("String", "API_KEY", "\"$apiKey\"")
     }
 
     buildTypes {
@@ -44,7 +29,7 @@ android {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }
@@ -58,68 +43,45 @@ android {
     buildFeatures {
         compose = true
     }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.8.0"
-    }
 }
 
 dependencies {
+    // core
+    implementation(projects.core.model)
+    implementation(projects.core.domain)
+    implementation(projects.core.data) // so Hilt sees the data-layer modules
+    implementation(projects.core.designsystem)
+    implementation(projects.core.ui)
 
-    implementation (libs.androidx.work.runtime.ktx)
-
-    implementation(libs.coil)
-
-
-    implementation(libs.core)
-
-    implementation (libs.androidx.datastore.preferences)
-
-
-    implementation(libs.androidx.foundation) // or latest
-
-    implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.ktx)
-
-
-    implementation(libs.kotlinx.serialization.json)
-
-
-
-    // Dagger Hilt
-    implementation(libs.hilt.android)
-    implementation(libs.firebase.messaging)
-    ksp(libs.hilt.compiler)
-
-
-    implementation(libs.hilt.navigation.compose)
-
-    //retrofit
-    implementation (libs.gson)
-    implementation(libs.retrofit)
-    implementation (libs.converter.gson)
-
-    //coil
-    implementation(libs.coil.compose)
-
-    implementation(libs.glide)
-
-    testImplementation(libs.coroutines.test)
-    testImplementation(libs.mockk)
-
-    implementation(libs.androidx.material.icons.extended)
-
-
-
+    // features
+    implementation(projects.feature.about)
+    implementation(projects.feature.detail)
+    implementation(projects.feature.discover)
+    implementation(projects.feature.favourite)
+    implementation(projects.feature.find)
+    implementation(projects.feature.home)
+    implementation(projects.feature.login)
+    implementation(projects.feature.profile)
+    implementation(projects.feature.splash)
+    implementation(projects.feature.watchlist)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.ui)
-    implementation(libs.androidx.ui.graphics)
-    implementation(libs.androidx.ui.tooling.preview)
-    implementation(libs.androidx.material3)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.coil)
+    implementation(libs.coil.compose)
+    implementation(libs.androidx.work.runtime.ktx)
+
+    // Dagger Hilt
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    implementation(libs.hilt.navigation.compose)
+
+    implementation(libs.firebase.messaging)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -127,10 +89,4 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
-
-    testImplementation(libs.turbine)
-    testImplementation(libs.truth)
-
-
-
 }
